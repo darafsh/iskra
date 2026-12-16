@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">{{ vote.title }}</h1>
+
+<div class="page-card p-4">
+
+<h3 class="mb-4">
+Total votes: {{ total_votes }}
+</h3>
+
+<table class="table">
+
+<thead>
+<tr>
+<th>Option</th>
+<th>Votes</th>
+<th>%</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for row in results %}
+
+<tr>
+
+<td>{{ row.label }}</td>
+
+<td>{{ row.votes }}</td>
+
+<td>
+
+{% if total_votes %}
+
+{{ "%.1f"|format(row.votes*100/total_votes) }}%
+
+{% else %}
+
+0%
+
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<a
+class="btn btn-secondary"
+href="{{ url_for('admin.vote_detail', vote_id=vote.id) }}"
+>
+Back
+</a>
+
+</div>
+
+{% endblock %}

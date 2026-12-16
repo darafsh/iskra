@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    </div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-xl-4">
+        <div class="page-card h-100 p-4 admin-card">
+            <h2 class="h5">Create and manage votes</h2>
+
+            <p class="text-secondary">
+                Create new votes, configure their options and manage existing votes
+            </p>
+
+            <a class="btn btn btn-outline-primary" href="{{ url_for('admin.votes') }}">
+                Manage votes
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="page-card h-100 p-4 admin-card">
+            <h2 class="h5">Eligible voters</h2>
+
+            <p class="text-secondary">
+                Manage the list of {{ config.COMMITTEE_NAME }} members eligible to participate in votes
+            </p>
+
+            <a
+                class="btn btn btn-outline-primary"
+                href="{{ url_for('admin.sc_members') }}"
+            >
+                {{ config.COMMITTEE_NAME }} members
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6 col-xl-4">
+        <div class="page-card h-100 p-4 admin-card">
+            <h2 class="h5">Voting results</h2>
+
+            <p class="text-secondary">
+                Review participation, vote records and final results
+            </p>
+
+            <a
+                class="btn btn btn-outline-primary"
+                href="{{ url_for('admin.results_list') }}"
+            >
+                View results
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

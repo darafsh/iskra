@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h2 mb-2">Voting results</h1>
+
+    <p class="text-secondary mb-0">
+        Review participation and results for all votes
+    </p>
+</div>
+
+<div class="page-card p-4">
+    {% if votes %}
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Vote</th>
+                        <th>Status</th>
+                        <th>Method</th>
+                        <th>Total votes</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for vote in votes %}
+                        <tr>
+                            <td class="fw-semibold">
+                                {{ vote.title }}
+                            </td>
+
+                            <td>
+                                {% if vote.status == "open" %}
+                                    <span class="badge text-bg-success">
+                                        Open
+                                    </span>
+                                {% elif vote.status == "draft" %}
+                                    <span class="badge text-bg-warning">
+                                        Draft
+                                    </span>
+                                {% else %}
+                                    <span class="badge text-bg-secondary">
+                                        {{ vote.status|title }}
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ vote.voting_type.replace("_", " ")|title }}
+                            </td>
+
+                            <td>
+                                {{ vote.total_votes }}
+                            </td>
+
+                            <td class="text-end">
+                                <a
+                                    class="btn btn btn-outline-primary btn-sm"
+                                    href="{{ url_for(
+                                        'admin.results',
+                                        vote_id=vote.id
+                                    ) }}"
+                                >
+                                    View results
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-0">
+            No votes have been created yet
+        </div>
+    {% endif %}
+</div>
+
+<div class="mt-4">
+    <a
+        class="btn btn-outline-secondary"
+        href="{{ url_for('admin.dashboard') }}"
+    >
+        Back to admin panel
+    </a>
+</div>
+{% endblock %}

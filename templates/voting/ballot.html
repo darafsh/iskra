@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+<h1>{{ vote.title }}</h1>
+
+{% if vote.description %}
+<p class="text-muted">
+{{ vote.description }}
+</p>
+{% endif %}
+
+{% if has_voted and not get_flashed_messages(category_filter=["success"]) %}
+
+<div class="alert alert-info">
+You have already voted
+
+{% if vote.allow_vote_edit %}
+You can change your vote
+{% endif %}
+</div>
+
+{% endif %}
+
+<form
+id="ballot-form"
+method="post"
+action="{{ url_for('voting.submit_vote', vote_id=vote.id) }}"
+data-voting-type="{{ vote.voting_type }}"
+data-max-choices="{{ vote.max_choices }}"
+>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+{% if vote.voting_type == "multiple_choice" %}
+<div class="alert alert-secondary py-2">
+You may select up to {{ vote.max_choices }} options.
+</div>
+{% endif %}
+
+{% for option in options %}
+
+<div class="form-check border rounded p-3 mb-2">
+
+<input
+class="form-check-input"
+type="{{ 'checkbox' if vote.voting_type == 'multiple_choice' else 'radio' }}"
+name="option_ids"
+value="{{ option.id }}"
+id="option{{ option.id }}"
+{% if option.id in selected_option_ids %}
+checked
+{% endif %}
+>
+
+<label
+class="form-check-label fw-semibold"
+for="option{{ option.id }}"
+>
+
+{{ option.label }}
+
+</label>
+
+{% if option.description %}
+
+<div class="text-muted small mt-1">
+
+{{ option.description }}
+
+</div>
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<button class="btn btn btn-primary mt-3">
+Submit vote
+</button>
+
+</form>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("ballot-form");
+
+    if (!form || form.dataset.votingType !== "multiple_choice") {
+        return;
+    }
+
+    const maxChoices = parseInt(form.dataset.maxChoices || "1", 10);
+    const checkboxes = form.querySelectorAll(
+        'input[name="option_ids"][type="checkbox"]'
+    );
+
+    function updateCheckboxes() {
+        const checked = Array.from(checkboxes).filter(
+            checkbox => checkbox.checked
+        );
+
+        checkboxes.forEach(function (checkbox) {
+            checkbox.disabled =
+                !checkbox.checked && checked.length >= maxChoices;
+        });
+    }
+
+    checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", updateCheckboxes);
+    });
+
+    updateCheckboxes();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="container">
+
+<h1 class="mb-4">Available votes</h1>
+
+{% if votes %}
+
+<div class="row g-4">
+
+{% for vote in votes %}
+
+<div class="col-lg-6">
+
+<div class="card shadow-sm h-100">
+
+<div class="card-body">
+
+<h4>{{ vote.title }}</h4>
+
+{% if vote.description %}
+<p class="text-muted">
+{{ vote.description }}
+</p>
+{% endif %}
+
+<div class="mb-3">
+
+<span class="badge bg-primary">
+{{ vote.voting_type.replace("_"," ").title() }}
+</span>
+
+{% if vote.has_voted %}
+<span class="badge bg-success">
+Already voted
+</span>
+{% endif %}
+
+</div>
+
+<a
+class="btn btn btn-primary"
+href="{{ url_for('voting.ballot', vote_id=vote.id) }}"
+>
+Open vote
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="alert alert-info">
+There are currently no votes available
+</div>
+
+{% endif %}
+
+</div>
+{% endblock %}

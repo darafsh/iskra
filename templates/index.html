@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="page-card home-card">
+    {% if user %}
+        <h1 class="home-title">Welcome, {{ user.username }}</h1>
+
+        <p class="home-intro">
+            You are signed in with your Wikimedia account
+        </p>
+
+        <hr class="home-divider">
+
+        <h2 class="feature-title">Available votes</h2>
+
+        <p class="feature-text">
+            View and participate in votes that are currently open to you
+        </p>
+
+        <a class="btn btn btn-primary" href="{{ url_for('voting.available_votes') }}">
+            View available votes
+        </a>
+    {% else %}
+        <h1 class="home-title">{{ config.APP_NAME }}</h1>
+
+        <p class="home-intro">
+            The voting platform for the {{ config.HUB_NAME }} {{ config.COMMITTEE_NAME }}
+        </p>
+
+        <p class="text-muted small">This is an identified internal voting platform. Votes are associated with Wikimedia usernames and are not secret ballots.</p>
+
+        <div class="mt-4">
+            <a class="btn btn btn-primary btn-lg" href="{{ url_for('auth.login') }}">
+                Log in with Wikimedia
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

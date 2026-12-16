@@ -1,0 +1,223 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h1 class="h2 mb-2">{{ config.COMMITTEE_NAME }} members</h1>
+
+    <p class="text-secondary mb-0">
+        Members listed here are eligible to participate in all votes
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="page-card p-4">
+            <h2 class="h5 mb-3">Add {{ config.COMMITTEE_NAME }} member</h2>
+
+            <form
+                method="post"
+                action="{{ url_for('admin.add_sc_member') }}"
+            >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label fw-semibold">
+                        Wikimedia username
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="username"
+                        name="username"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn btn-primary">
+                    Add member
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="page-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Current {{ config.COMMITTEE_NAME }} members</h2>
+
+                <span class="badge text-bg-secondary">
+                    {{ members|length }}
+                </span>
+            </div>
+
+            {% if members %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Added by</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for member in members %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            href="https://meta.wikimedia.org/wiki/User:{{ member.username|urlencode }}"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            {{ member.username }}
+                                        </a>
+                                    </td>
+
+                                    <td>{{ member.added_by }}</td>
+
+                                    <td class="text-end">
+                                        <form
+                                            method="post"
+                                            action="{{ url_for(
+                                                'admin.delete_sc_member',
+                                                member_id=member.id
+                                            ) }}"
+                                        >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                                onclick="return confirm('Remove this member?')"
+                                            >
+                                                Remove
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0">
+                    No {{ config.COMMITTEE_NAME }} members have been added yet
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="page-card p-4">
+            <h2 class="h5 mb-3">Add admin</h2>
+
+            <form
+                method="post"
+                action="{{ url_for('admin.add_admin') }}"
+            >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="mb-3">
+                    <label for="admin-username" class="form-label fw-semibold">
+                        Wikimedia username
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="admin-username"
+                        name="username"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Add admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="page-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h5 mb-0">Current admins</h2>
+
+                <span class="badge text-bg-secondary">
+                    {{ admins|length }}
+                </span>
+            </div>
+
+            {% if admins %}
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Added by</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for admin_user in admins %}
+                                <tr>
+                                    <td>
+                                        <a
+                                            href="https://meta.wikimedia.org/wiki/User:{{ admin_user.username|urlencode }}"
+                                            target="_blank"
+                                            rel="noopener"
+                                        >
+                                            {{ admin_user.username }}
+                                        </a>
+                                    </td>
+
+                                    <td>{{ admin_user.added_by }}</td>
+
+                                    <td class="text-end">
+                                        <form
+                                            method="post"
+                                            action="{{ url_for(
+                                                'admin.delete_admin',
+                                                admin_id=admin_user.id
+                                            ) }}"
+                                        >
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger"
+                                                onclick="return confirm('Remove this admin?')"
+                                            >
+                                                Remove
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info mb-0">
+                    No admins have been added yet
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a
+        class="btn btn-outline-secondary"
+        href="{{ url_for('admin.dashboard') }}"
+    >
+        Back to admin panel
+    </a>
+</div>
+{% endblock %}

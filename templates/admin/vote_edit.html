@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<p class="text-muted small">All voting dates and times use {{ config.VOTING_TIMEZONE }}.</p>
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="mb-4">
+            <p class="text-uppercase text-secondary small fw-semibold mb-2">
+                Vote management
+            </p>
+
+            <h1 class="h2 mb-1">Edit vote</h1>
+
+            <p class="text-secondary mb-0">
+                Update the settings for this draft vote
+            </p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="post" class="page-card p-4 p-md-5">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="mb-4">
+                <label for="title" class="form-label fw-semibold">
+                    Vote title
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    id="title"
+                    name="title"
+                    maxlength="255"
+                    value="{{ form.get('title', '') }}"
+                    required
+                >
+            </div>
+
+            <div class="mb-4">
+                <label for="description" class="form-label fw-semibold">
+                    Description
+                </label>
+
+                <textarea
+                    class="form-control"
+                    id="description"
+                    name="description"
+                    rows="5"
+                >{{ form.get('description', '') }}</textarea>
+            </div>
+
+            <div class="mb-4">
+                <label for="voting_type" class="form-label fw-semibold">
+                    Voting method
+                </label>
+
+                <select
+                    class="form-select"
+                    id="voting_type"
+                    name="voting_type"
+                    required
+                >
+                    <option
+                        value="single_choice"
+                        {% if form.get('voting_type') == 'single_choice' %}selected{% endif %}
+                    >
+                        Single choice
+                    </option>
+
+                    <option
+                        value="multiple_choice"
+                        {% if form.get('voting_type') == 'multiple_choice' %}selected{% endif %}
+                    >
+                        Multiple choice
+                    </option>
+
+                    <option
+                        value="yes_no_abstain"
+                        {% if form.get('voting_type') == 'yes_no_abstain' %}selected{% endif %}
+                    >
+                        Yes / No / Abstain
+                    </option>
+                </select>
+
+                <div class="form-text">
+                    Switching to Yes / No / Abstain replaces the existing
+                    options with the three standard options
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label for="max_choices" class="form-label fw-semibold">
+                    Maximum choices
+                </label>
+
+                <input
+                    type="number"
+                    class="form-control"
+                    id="max_choices"
+                    name="max_choices"
+                    min="1"
+                    value="{{ form.get('max_choices', 1) }}"
+                >
+
+                <div class="form-text">
+                    This setting is used only for multiple-choice votes
+                </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label for="starts_at" class="form-label fw-semibold">
+                        Opens at
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        class="form-control"
+                        id="starts_at"
+                        name="starts_at"
+                        value="{{ form.get('starts_at', '') }}"
+                    >
+                </div>
+
+                <div class="col-md-6">
+                    <label for="ends_at" class="form-label fw-semibold">
+                        Closes at
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        class="form-control"
+                        id="ends_at"
+                        name="ends_at"
+                        value="{{ form.get('ends_at', '') }}"
+                    >
+                </div>
+            </div>
+
+            <div class="form-check mb-3">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="allow_vote_edit"
+                    name="allow_vote_edit"
+                    {% if form.get('allow_vote_edit') %}checked{% endif %}
+                >
+
+                <label class="form-check-label" for="allow_vote_edit">
+                    Allow participants to change their vote while voting is open
+                </label>
+            </div>
+
+            <div class="form-check mb-4">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="show_results_before_close"
+                    name="show_results_before_close"
+                    {% if form.get('show_results_before_close') %}checked{% endif %}
+                >
+
+                <label class="form-check-label" for="show_results_before_close">
+                    Show results before voting closes
+                </label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn btn-primary">
+                    Save changes
+                </button>
+
+                <a
+                    class="btn btn-outline-secondary"
+                    href="{{ url_for('admin.vote_detail', vote_id=vote.id) }}"
+                >
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

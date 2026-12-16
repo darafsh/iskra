@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.APP_NAME }} | {{ config.HUB_NAME }} Voting{% endblock %}
+
+{% block content %}
+<div class="page-card p-5 text-center">
+    <div class="display-5 mb-3">403</div>
+    <h1 class="h3">Access denied</h1>
+
+    <p class="text-secondary">
+        You are logged in, but your Wikimedia account does not have
+        administrator access to this page
+    </p>
+
+    <a class="btn btn btn-primary" href="{{ url_for('elections.index') }}">
+        Return to dashboard
+    </a>
+</div>
+{% endblock %}
