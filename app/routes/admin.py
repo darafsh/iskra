@@ -924,6 +924,15 @@ def delete_admin(admin_id):
     db = get_db()
 
     with db.cursor() as cursor:
+        # Lock the current administrator rows before checking the last-admin rule.
+        cursor.execute("SELECT id FROM admins ORDER BY id FOR UPDATE")
+        admin_ids = {row["id"] for row in cursor.fetchall()}
+        if admin_id not in admin_ids:
+            abort(404)
+        if len(admin_ids) <= 1:
+            flash("The last administrator cannot be removed.", "warning")
+            return redirect(url_for("admin.sc_members"))
+
         cursor.execute(
             """
             DELETE FROM admins
