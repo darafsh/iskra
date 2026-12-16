@@ -1,6 +1,6 @@
 # Iskra — Wikimedia hub voting tool
 
-Iskra is a Flask application originally developed by Mohammad Heidarzadeh ([Darafsh](https://meta.wikimedia.org/wiki/User:Darafsh)) for the Wikimedia CEE Hub Steering Committee. The original instance is [cee-vote.toolforge.org](https://cee-vote.toolforge.org/). This release candidate is intended for independent deployments, including the North America Hub. It does not contain production configuration, voter records, ballots, or database credentials.
+Iskra is a Flask application originally developed by Mohammad Heidarzadeh ([Darafsh](https://meta.wikimedia.org/wiki/User:Darafsh)) for the Wikimedia CEE Hub Steering Committee. The original instance is [cee-vote.toolforge.org](https://cee-vote.toolforge.org/). This release candidate is intended for independent deployments. It does not contain production configuration, voter records, ballots, or database credentials.
 
 ## Features and governance model
 
@@ -67,7 +67,7 @@ python3 -c 'import secrets; print(secrets.token_hex(32))'
 nano instance/config.py
 ```
 
-Use the generated value for `SECRET_KEY`. Fill in the new database and OAuth credentials, and configure `APP_NAME`, `HUB_NAME`, `HUB_URL`, `COMMITTEE_NAME`, `APP_SYMBOL`, and `VOTING_TIMEZONE` as desired. The example uses North America Hub and UTC. Select one agreed time zone before creating votes; do not change it during active voting, because existing dates are stored as local wall-clock values. Keep `SESSION_COOKIE_SECURE` enabled in production. Never commit `instance/config.py`.
+Use the generated value for `SECRET_KEY`. Fill in the new database and OAuth credentials, and configure `APP_NAME`, `HUB_NAME`, `HUB_URL`, `COMMITTEE_NAME`, `APP_SYMBOL`, and `VOTING_TIMEZONE` as desired. The example uses Wikimedia hub and UTC. Select one agreed time zone before creating votes; do not change it during active voting, because existing dates are stored as local wall-clock values. Keep `SESSION_COOKIE_SECURE` enabled in production. Never commit `instance/config.py`.
 
 ### 5. Install dependencies and initialize the first administrator
 
